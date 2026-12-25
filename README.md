@@ -33,11 +33,37 @@ Every answer names its sources. Prices are in Egyptian pounds and come from the 
 
 The buttons at the top search everything, show what is new since your last visit, and open the stories you saved.
 
-## How the agents work
+## How TECHLE works
+
+Two things happen separately. A collector fills the app with news and prices on a schedule. The agents work only when somebody asks a question, and they answer from what was collected.
+
+### 1. Collecting the data
+
+<div align="center">
+<img src="assets/readme/data.svg" alt="News sites, stores and the dollar rate are read by the collector. Fixed rules filter what it finds. The result is saved in the repository, and the live app reads it." width="100%">
+</div>
+
+A scheduled job on GitHub ([`collect.yml`](.github/workflows/collect.yml)) starts the collector. No language model takes part in this, only fixed rules.
+
+- **News, every three hours.** It reads the feeds of 15 sites and keeps the headline, a short excerpt, the link and the address of the picture. Foreign sales, gift lists and business news are left out. Each story is sorted by product and by kind: launch, leak, review, guide or news. The same headline is saved only once.
+- **Prices, once a day.** Each of the six stores has its own reader. Used and sold out products are left out, and so are prices that cannot be right. Each product is saved with its store, price, link and date.
+- **The dollar rate, once a day.** It is used to compare graphics cards with their US launch price.
+
+The job saves the result in [`data/`](data), and the live app reads the new files. News, Prices, PC Builder, Reviews and Comparisons show this data directly, without a language model.
+
+### 2. From a question to an answer
 
 <div align="center">
 <img src="assets/readme/agents.svg" alt="Your question goes to the supervisor, which picks up to four of seven specialists. The advisor weighs their findings and gives one answer with sources." width="100%">
 </div>
+
+1. **The supervisor makes a plan.** It takes the product, the budget, the use and the features you want from the question and from your last three questions, and picks up to four specialists. Fixed rules read the question too: if you wrote 40,000, the plan says 40,000. A question that is not about electronics ends here.
+2. **The app prepares the facts.** Before a specialist is asked, the app looks up what it needs: the newest stories for one agent, finished sentences with prices or specs for another.
+3. **The specialists work at the same time.** Each one saves up to four findings that matter for your question.
+4. **The advisor decides.** It gets all the findings and a list of products, the best fitting ones first. Its answer is one of five: buy, wait, the price you found is too high, a PC build, or information. It writes one headline and chooses the sentences that support it.
+5. **The page shows the answer** with its sources, the alternatives, and what each agent found. If somebody asks the same question again that day and the data has not changed, the saved answer is shown.
+
+**An example.** *"Best laptop under 40,000 EGP for university"* becomes: laptop, 40,000, study. The supervisor sends it to Prices, Specs and Reviews, and the advisor picks one laptop within the budget and names the store that sells it.
 
 | Agent | What it does |
 |---|---|
@@ -51,18 +77,29 @@ The buttons at the top search everything, show what is new since your last visit
 | 🖥️ **PC builder** | Explains the builds that fit the budget |
 | 🧠 **Advisor** | Weighs the findings and gives one answer |
 
-**The agents never write a price or a spec themselves.** Those sentences are prepared from the collected data, and the agents choose which of them matter. What they do write, such as the summary of a story, is checked before it is saved: the source must exist, the numbers must be in it, and a rumor may not become a fact. If an agent fails, fixed rules do its part.
+### 3. Checking every answer
 
-## Why LangGraph, LangChain and Docker
+**The agents never write a price or a spec themselves.** Those sentences are prepared from the collected data, and the agents choose which of them matter. What they do write is checked before it is saved:
+
+- The source must be one that the agent was given.
+- Each number in a sentence about a story must be in that story.
+- A rumor may not be called confirmed.
+- The headline may not contain a price or a percentage, only the budget you wrote.
+- "Buy" is refused for a product above your budget.
+
+When a check fails, the agent is told what is wrong and corrects it. If an agent still does not finish, fixed rules do its part and the page says so.
+
+## Why LangGraph, LangChain, Groq and Docker
 
 <div align="center">
-<img src="assets/readme/stack.svg" alt="Docker holds the whole app. Inside it, the pages send a question to LangGraph, which decides which agents work and in which order. LangChain builds each agent." width="100%">
+<img src="assets/readme/stack.svg" alt="Docker holds the whole app. Inside it, the pages send a question to LangGraph, which decides which agents work and in which order. LangChain builds each agent. The agents ask language models that run on the servers of Groq." width="100%">
 </div>
 
 | Tool | Its job in TECHLE | Where |
 |---|---|---|
 | **LangGraph** | Connects the nine agents and runs them in the right order | [`advisor/graph.py`](advisor/graph.py) |
 | **LangChain** | Builds each agent: its model, its instructions and its tools | [`advisor/graph.py`](advisor/graph.py), [`advisor/tools.py`](advisor/tools.py), [`advisor/models.py`](advisor/models.py) |
+| **Groq** | Runs the language models that the agents think with | [`advisor/models.py`](advisor/models.py) |
 | **Docker** | Packs the whole app so that it runs the same on every computer | [`Dockerfile`](Dockerfile), [`compose.yaml`](compose.yaml), [`tests.yml`](.github/workflows/tests.yml) |
 
 ### LangGraph: the order of the work
@@ -84,6 +121,20 @@ The buttons at the top search everything, show what is new since your last visit
 - **It runs the conversation between the model and its tools:** ask the model, run the tool it picked, give it the result, and repeat until the work is done.
 - **We can step in between.** A small piece of middleware moves an agent to another model when the first one reaches its limit, and stops the agent as soon as its result is saved.
 - **Models can be swapped.** All models look the same to our code. That is why the demo mode and the tests run the real agents and checks with a scripted model, without a key and without cost.
+
+### Groq: the language models
+
+**How we use it.** Groq is a service that runs language models on its own servers. All nine agents use it through LangChain, with one key. The supervisor and the advisor have the hardest jobs, so they use the largest model, `gpt-oss-120b`. The specialists take turns on two smaller ones, `gpt-oss-20b` and `qwen3.8-27b`. The models read, choose and write short sentences. The prices, the specs and the stories come from the collected data, never from a model's memory.
+
+**Why we chose it.**
+
+- **It costs nothing.** A free key is enough for the whole project.
+- **It is fast.** The supervisor, the specialists and the advisor follow one another, so a slow model would be felt three times. Groq states about [500 tokens a second](https://console.groq.com/docs/model/openai/gpt-oss-120b) for the largest model we use.
+- **Its models can use tools.** The agents work only through tools, so a model that can just chat would not do.
+- **Several models with one key.** Each model has its own limit. When one reaches it, the agent continues with another.
+- **We are not tied to it.** The models are named in the settings (`MAIN_MODEL` and `WORKER_MODELS`), and without a key the app still runs in demo mode.
+
+**Its limit.** Our free key allows 100 requests a day for each model. The agents therefore answer up to 30 new questions a day for all visitors together, and 15 in one visit. After that, fixed rules answer, and the page says so.
 
 ### Docker: the same app on every computer
 
@@ -112,7 +163,7 @@ The buttons at the top search everything, show what is new since your last visit
 - "% off" compares with the store's own regular price, not with other stores.
 - The power a PC draws is an estimate. The builder does not know the length of a graphics card or the height of a cooler.
 - Graphics card performance and US launch prices are a snapshot from December 2026.
-- The agents answer a limited number of questions a day. After that, fixed rules answer.
+- You can ask in Arabic too. The agents understand it and answer in English. The fixed rules, which take over when the daily limit is reached, only understand English.
 - There are no accounts. Saved stories stay in your own browser.
 
 <details>
