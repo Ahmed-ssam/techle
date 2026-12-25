@@ -1,0 +1,21 @@
+# Secrets never go into the image. The key comes from the environment.
+.env
+.streamlit/secrets.toml
+
+.git
+.github
+.venv
+venv
+**/__pycache__
+**/*.pyc
+.pytest_cache
+.gitattributes
+.gitignore
+.dockerignore
+Dockerfile
+compose.yaml
+render.yaml
+README.md
+requirements-dev.txt
+assets/readme
+tests

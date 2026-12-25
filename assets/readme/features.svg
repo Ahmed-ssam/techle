@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 372" width="1200" height="372" role="img" aria-label="Tech news, nine AI agents, prices in Egypt, a PC builder, comparisons and no invented numbers.">
+<title>Tech news, nine AI agents, prices in Egypt, a PC builder, comparisons and no invented numbers.</title>
+<style>
+
+.card { animation: rise .7s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.ico { animation: pulse 5.4s ease-in-out infinite; }
+@keyframes pulse { 0%,22%,100% { transform: none; } 11% { transform: scale(1.22); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><linearGradient id="f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A0F3A"/><stop offset="1" stop-color="#170F52"/></linearGradient></defs>
+<g class="card" style="animation-delay:0.00s">
+<rect x="2" y="6" width="374" height="172" rx="22" fill="url(#f)" stroke="#9A6BFF" stroke-opacity=".5" stroke-width="1.5"/>
+<rect x="28" y="32" width="54" height="54" rx="16" fill="#9A6BFF" fill-opacity=".16"/>
+<g transform="translate(55 59)"><g class="ico" style="animation-delay:0.00s" fill="none" stroke="#9A6BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-12" width="30" height="24" rx="4"/><path d="M-8-5V5M-2-5H9M-2 4H9"/></g></g>
+<text x="98" y="68" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#fff" text-anchor="start">Tech news</text>
+<text x="28" y="120" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#C9C6F2" text-anchor="start">Stories from 15 sites, sorted</text>
+<text x="28" y="145" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#C9C6F2" text-anchor="start">by product and by kind.</text>
+</g>
+<g class="card" style="animation-delay:0.12s">
+<rect x="413" y="6" width="374" height="172" rx="22" fill="url(#f)" stroke="#35D3FF" stroke-opacity=".5" stroke-width="1.5"/>
+<rect x="439" y="32" width="54" height="54" rx="16" fill="#35D3FF" fill-opacity=".16"/>
+<g transform="translate(466 59)"><g class="ico" style="animation-delay:0.45s" fill="none" stroke="#35D3FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M-3-14C-1.5-4 0-2.5 10 0C0 2.5-1.5 4-3 14C-4.5 4-6 2.5-16 0C-6-2.5-4.5-4-3-14z"/><path d="M12-14V-6M8-10H16"/></g></g>
+<text x="509" y="68" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#fff" text-anchor="start">Nine AI agents</text>
+<text x="439" y="120" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#C9C6F2" text-anchor="start">Ask what to buy. A team of agents</text>
+<text x="439" y="145" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#C9C6F2" text-anchor="start">answers and names its sources.</text>
+</g>
+<g class="card" style="animation-delay:0.24s">
+<rect x="824" y="6" width="374" height="172" rx="22" fill="url(#f)" stroke="#FFD91F" stroke-opacity=".5" stroke-width="1.5"/>
+<rect x="850" y="32" width="54" height="54" rx="16" fill="#FFD91F" fill-opacity=".16"/>
+<g transform="translate(877 59)"><g class="ico" style="animation-delay:0.90s" fill="none" stroke="#FFD91F" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M-14-13H0L14 1L2 13L-14-1z"/><circle cx="-7" cy="-6" r="1.5"/></g></g>
+<text x="920" y="68" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#fff" text-anchor="start">Prices in Egypt</text>
+<text x="850" y="120" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#C9C6F2" text-anchor="start">Six stores next to each other,</text>
+<text x="850" y="145" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#C9C6F2" text-anchor="start">with their biggest discounts.</text>
+</g>
+<g class="card" style="animation-delay:0.36s">
+<rect x="2" y="196" width="374" height="172" rx="22" fill="url(#f)" stroke="#D24BFF" stroke-opacity=".5" stroke-width="1.5"/>
+<rect x="28" y="222" width="54" height="54" rx="16" fill="#D24BFF" fill-opacity=".16"/>
+<g transform="translate(55 249)"><g class="ico" style="animation-delay:1.35s" fill="none" stroke="#D24BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="-15" y="-13" width="30" height="20" rx="3"/><path d="M0 7V13M-8 13H8"/></g></g>
+<text x="98" y="258" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#fff" text-anchor="start">PC Builder</text>
+<text x="28" y="310" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#C9C6F2" text-anchor="start">Parts on sale now that fit your</text>
+<text x="28" y="335" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#C9C6F2" text-anchor="start">budget and each other.</text>
+</g>
+<g class="card" style="animation-delay:0.48s">
+<rect x="413" y="196" width="374" height="172" rx="22" fill="url(#f)" stroke="#35D3FF" stroke-opacity=".5" stroke-width="1.5"/>
+<rect x="439" y="222" width="54" height="54" rx="16" fill="#35D3FF" fill-opacity=".16"/>
+<g transform="translate(466 249)"><g class="ico" style="animation-delay:1.80s" fill="none" stroke="#35D3FF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M0-14V13M-8 13H8M-12-9H12"/><path d="M-12-9L-18 3H-6zM12-9L6 3H18z"/></g></g>
+<text x="509" y="258" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#fff" text-anchor="start">Comparisons</text>
+<text x="439" y="310" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#C9C6F2" text-anchor="start">Up to four products side by side:</text>
+<text x="439" y="335" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#C9C6F2" text-anchor="start">price, specs and reviews.</text>
+</g>
+<g class="card" style="animation-delay:0.60s">
+<rect x="824" y="196" width="374" height="172" rx="22" fill="url(#f)" stroke="#9A6BFF" stroke-opacity=".5" stroke-width="1.5"/>
+<rect x="850" y="222" width="54" height="54" rx="16" fill="#9A6BFF" fill-opacity=".16"/>
+<g transform="translate(877 249)"><g class="ico" style="animation-delay:2.25s" fill="none" stroke="#9A6BFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M0-15L13-10V0C13 8 7 13 0 16C-7 13-13 8-13 0V-10z"/><path d="M-6 0L-1 5L7-4"/></g></g>
+<text x="920" y="258" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="24" font-weight="700" fill="#fff" text-anchor="start">No invented numbers</text>
+<text x="850" y="310" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#C9C6F2" text-anchor="start">Prices and specs are read from the</text>
+<text x="850" y="335" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="18" font-weight="500" fill="#C9C6F2" text-anchor="start">stores, never made up by an AI.</text>
+</g>
+</svg>

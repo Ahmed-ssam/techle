@@ -1,11 +1,11 @@
-# Collects the news every three hours and the store prices once a day, and saves them in data/.
-# Streamlit Community Cloud redeploys the app after each commit.
+# Collects the news every six hours and the store prices once a day, and saves them in data/.
+# The host builds the container again after each commit, so more runs would use up its free build minutes.
 name: Collect data
 
 on:
   schedule:
     - cron: "17 5 * * *" # news, exchange rate and prices
-    - cron: "17 2,8,11,14,17,20,23 * * *" # news only
+    - cron: "17 11,17,23 * * *" # news only
   workflow_dispatch:
 
 permissions:
@@ -25,9 +25,9 @@ jobs:
       - run: pip install "pydantic>=2.10,<3" "httpx>=0.27,<1" "feedparser>=6.0,<7" "beautifulsoup4>=4.12,<5"
       - run: python -m scraper.news
       - run: python -m scraper.rates
-        if: always() && github.event.schedule != '17 2,8,11,14,17,20,23 * * *'
+        if: always() && github.event.schedule != '17 11,17,23 * * *'
       - run: python -m scraper.stores
-        if: always() && github.event.schedule != '17 2,8,11,14,17,20,23 * * *'
+        if: always() && github.event.schedule != '17 11,17,23 * * *'
       - name: Save the changes
         if: always()
         env:

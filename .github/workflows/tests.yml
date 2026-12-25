@@ -22,3 +22,29 @@ jobs:
           cache: pip
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest -q
+
+  container:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build the image
+        run: docker build -t techle .
+      - name: Start it the way a host does
+        run: |
+          docker run -d --name techle -e PORT=10000 -p 10000:10000 --memory 512m techle
+          timeout 60 sh -c 'until curl -fs http://localhost:10000/_stcore/health; do sleep 1; done'
+      - name: The page, the artwork and the design are there
+        run: |
+          curl -fs http://localhost:10000/ | grep -q '<div id="root">'
+          for file in hero.webp logo.webp robot.webp panel.webp; do
+            curl -fsI "http://localhost:10000/app/static/$file" | grep -i "content-type: image/webp"
+          done
+          docker exec techle sh -c 'test ! -e .streamlit/secrets.toml && test "$(id -u)" != 0'
+      - name: Every page works inside the image
+        run: docker run --rm --user root -v "$PWD/tests:/app/tests" techle sh -c "pip install -q pytest && python -m pytest -q -p no:cacheprovider"
+      - name: Memory in use, and the log
+        if: always()
+        run: |
+          docker stats --no-stream techle
+          docker logs techle
