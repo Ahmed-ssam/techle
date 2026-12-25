@@ -6,6 +6,7 @@ from collections.abc import Callable
 from langchain_core.tools import BaseTool, tool
 
 from advisor import facts, fallback
+from advisor.arabic import in_english
 from advisor.categories import BUILD, CATEGORIES
 from advisor.data import Article, Product
 from advisor.desk import MAX_TEAM, SPECIALISTS, Advice, Desk, Findings, Plan, Point, Verdict
@@ -58,12 +59,13 @@ def supervisor_tools(desk: Desk) -> list[BaseTool]:
         """Save how the question is understood and who works on it.
 
         category: one of the ids you were given, or pc_build for a whole computer, or empty for all electronics.
-        products: only products the user names, as written, for example ["iPhone 17", "Galaxy S26"]. maker: only a brand the user asks for.
+        products: only products the user names, for example ["iPhone 17", "Galaxy S26"], always in Latin letters. maker: only a brand the user asks for.
         budget and offered_price: numbers in local money. offered_price is a price the user already found for a product.
         use: gaming, study, office, design, ai or empty. needs: only features the user asks for.
         """
         if not on_topic:
-            desk.plan = Plan(on_topic=False, reply=reply.strip() or fallback.guess_plan(Desk(desk.store, "hello", [], desk.today))["reply"])
+            reply = reply.strip()
+            desk.plan = Plan(on_topic=False, reply=desk.say("off_topic") if not reply or desk.wrong_language(reply) else reply)
             return "Saved."
         errors = []
         if category and category != BUILD and category not in CATEGORIES:
@@ -75,8 +77,8 @@ def supervisor_tools(desk: Desk) -> list[BaseTool]:
             return _error(errors)
         plan = Plan(
             category=category or None,
-            products=[name.strip() for name in products or [] if name.strip()][:4],
-            maker=maker.strip(),
+            products=[name for name in map(in_english, products or []) if name.strip()][:4],
+            maker=in_english(maker).strip(),
             budget=budget or None,
             offered_price=offered_price or None,
             use=use if use in USES else "",
@@ -142,7 +144,7 @@ def _submit_statements(desk: Desk, agent: str) -> BaseTool:
 def _submit_articles(desk: Desk, agent: str) -> BaseTool:
     @tool
     def submit_findings(points: list[Point]) -> str:
-        """Save 1 to 3 points. Each is one short English sentence with the IDs of the articles it comes from."""
+        """Save 1 to 3 points. Each is one short sentence in the language of answer_in, with the IDs of the articles it comes from."""
         errors = desk.check_points(points)
         if not points:
             errors.append("write at least one point, or say what the newest article is about")
@@ -160,7 +162,7 @@ def _article_search(desk: Desk, agent: str) -> BaseTool:
     @tool
     def search_articles(topic: str) -> str:
         """Search the collected articles for a product, for example "Galaxy S26"."""
-        found = fallback.articles_for(desk, agent, topic)
+        found = fallback.articles_for(desk, agent, in_english(topic))
         return _reply(_read(desk, found)) if found else "ERROR: no articles about this. Use the ones you have."
 
     return search_articles
@@ -170,7 +172,7 @@ def _product_search(desk: Desk) -> BaseTool:
     @tool
     def search_products(name: str) -> str:
         """Find a product in the Egyptian stores by name, for example "iPhone 17 256GB"."""
-        exact, variants = desk.lookup(name)
+        exact, variants = desk.lookup(in_english(name))
         rows = [brief(desk, item) for item in sorted(exact or variants, key=lambda item: item.price)[:5]]
         return _reply(rows) if rows else "ERROR: no store lists this. Use the statements you have."
 
@@ -234,7 +236,7 @@ def advisor_tools(desk: Desk) -> list[BaseTool]:
         """Save the final answer.
 
         verdict: buy, wait, skip (the price the user found is too high), build (a PC build) or info (news, comparisons, questions).
-        headline: one clear English sentence with the answer. No prices and no percentages in it, only the user's own budget.
+        headline: one clear sentence with the answer, in the language of answer_in. No prices and no percentages in it, only the user's own budget.
         statement_ids: 2 to 4 statements that support it. choice: the id of the recommended product, or of the build.
         alternatives: ids of up to 2 other products.
         """

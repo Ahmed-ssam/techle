@@ -9,6 +9,7 @@ import streamlit as st
 import ui
 from advisor.data import Product, Store
 from advisor.specs import display_name, specs_of
+from advisor.wording import AR, agent_done, agent_name, build_title, currency, language_of, listed, say, spec
 from views import common
 
 if TYPE_CHECKING:
@@ -21,17 +22,6 @@ EXAMPLES = (
     "Build me a gaming PC for 60,000 EGP",
     "What is new in phones this week?",
 )
-AGENTS = {
-    "supervisor": ("Supervisor", "understood the question and picked the team"),
-    "news_agent": ("News agent", "read the latest news"),
-    "timing_agent": ("Timing agent", "checked if now is a good moment"),
-    "reviews_agent": ("Reviews agent", "looked for reviews"),
-    "prices_agent": ("Prices agent", "compared store prices"),
-    "specs_agent": ("Specs agent", "compared the specs"),
-    "deals_agent": ("Deals agent", "looked for discounts"),
-    "builder_agent": ("PC builder agent", "put the parts together"),
-    "advisor": ("Advisor", "wrote the answer"),
-}
 QUESTIONS_PER_VISIT = 15
 QUESTIONS_PER_DAY = 30  # for all visitors together. A free key allows 100 requests a day per model, a question takes 2 or 3
 
@@ -48,10 +38,11 @@ def daily_count() -> dict:
 
 
 def limit_reached() -> str:
+    """The sentence to show when the agents may not answer any more questions."""
     if st.session_state.asked >= QUESTIONS_PER_VISIT:
-        return "You reached the number of agent questions for one visit, so fixed rules wrote this answer."
+        return "visit_limit"
     if daily_count().get(common.today(), 0) >= QUESTIONS_PER_DAY:
-        return "Today's agent questions are used up, so fixed rules wrote this answer."
+        return "day_limit"
     return ""
 
 
@@ -62,7 +53,7 @@ def questions_left() -> int:
 
 def answer_question(question: str, store: Store) -> Answer | None:
     """Run the agents and show each one as it finishes. Over the limit the rules answer instead."""
-    today = common.today()
+    today, language = common.today(), language_of(question)
     history = [turn["question"] for turn in st.session_state.turns][-3:]
     real = common.has_key() and not limit_reached()
     cache_key = (question, tuple(history), real, today, common.data_stamp())
@@ -70,7 +61,7 @@ def answer_question(question: str, store: Store) -> Answer | None:
     if cache_key in answers:
         return answers[cache_key]
     answer = None
-    with st.status("The agents are working on it", expanded=True) as status:
+    with st.status(say(language, "working"), expanded=True) as status:
         # The agent libraries take seconds to load, so the page does not wait for them.
         import groq
 
@@ -82,13 +73,13 @@ def answer_question(question: str, store: Store) -> Answer | None:
                 if isinstance(step, Answer):
                     answer = step
                     continue
-                name, done = AGENTS[step["agent"]]
-                st.write(f"{name} did not finish, so fixed rules did its part" if step["problem"] else f"{name} {done}")
+                name = step["agent"]
+                st.write(say(language, "not_finished", name=agent_name(language, name)) if step["problem"] else agent_done(language, name))
         except (groq.AuthenticationError, groq.PermissionDeniedError):
             status.update(label="Groq refused the key", state="error")
             st.error("GROQ_API_KEY is wrong or may not use this model. Correct it in the app's Secrets, then ask again.")
             return None
-        status.update(label="Done", state="complete", expanded=False)
+        status.update(label=say(language, "done"), state="complete", expanded=False)
 
     if real:
         st.session_state.asked += 1
@@ -100,41 +91,49 @@ def answer_question(question: str, store: Store) -> Answer | None:
     return answer
 
 
-def comparison(rows: list[Product], store: Store) -> list[dict]:
+def comparison(rows: list[Product], store: Store, language: str) -> list[dict]:
     table = []
     for item in rows:
-        row = {"Product": display_name(item), f"Price ({store.market.currency})": round(item.price), "Store": item.store}
+        price = say(language, "Price", currency=currency(language, store.market))
+        row = {say(language, "Product"): display_name(item), price: round(item.price), say(language, "Store"): item.store}
         for label, value in specs_of(item.category, item.name).shown:
-            row[label] = f"{row[label]}, {value}" if label in row else value
-        table.append(row | {"Page": item.url})
+            label, value = say(language, label), spec(language, label, value)
+            row[label] = listed(language, [row[label], value]) if label in row else value
+        table.append(row | {say(language, "Page"): item.url})
     return table
 
 
 def show_answer(answer: Answer, store: Store, number: int) -> None:
     if not answer.plan.on_topic:
-        st.html(f'<div class="headline">{ui.escape(answer.plan.reply)}</div>')
+        st.html(ui.headline_html(answer.plan.reply, answer.language))
         return
-    advice = answer.advice
+    advice, language = answer.advice, answer.language
     st.html(ui.answer_html(answer, store.product(advice.product_id), store.market))
     if advice.by_rules:
-        st.caption("The advisor did not finish, so fixed rules wrote this answer.")
+        st.caption(say(language, "by_rules"))
 
     rows = [store.product(key) for key in (advice.product_id, *advice.alternative_ids) if key]
     if len(rows) > 1:
-        with st.expander("Compare with the alternatives"):
-            st.dataframe(comparison(rows, store), hide_index=True, key=f"compare_{number}", column_config={"Page": st.column_config.LinkColumn(display_text="Open")})
+        with st.expander(say(language, "alternatives")):
+            page = {say(language, "Page"): st.column_config.LinkColumn(display_text=say(language, "Open"))}
+            st.dataframe(comparison(rows, store, language), hide_index=True, key=f"compare_{number}", column_config=page)
     others = [build for build in answer.builds if build.id != advice.build_id]
     if advice.build_id and others:
-        with st.expander("Other builds"):
+        with st.expander(say(language, "other_builds")):
             for build in others:
-                st.markdown(f"**{build.title}**")
-                st.html(ui.build_html(build, store.market))
+                st.markdown(f"**{build_title(language, build.title)}**")
+                st.html(ui.build_html(build, store.market, language))
     found = {name: finding.points for name, finding in answer.findings.items() if finding.points}
     if found:
-        with st.expander(f"What each agent found ({len(found)} on this question)"):
+        with st.expander(say(language, "each_agent", count=len(found))):
             for name, points in found.items():
-                st.markdown(f"**{AGENTS[name][0]}**")
-                st.html(ui.points_html(points, answer.sources))
+                st.markdown(f"**{agent_name(language, name)}**")
+                st.html(ui.points_html(points, answer.sources, language))
+
+
+def turn_box(question: str, number: int | str):
+    """The place of a question and its answer. An Arabic one is laid out from right to left."""
+    return st.container(key=f"{'rtl' if language_of(question) == AR else 'ltr'}_{number}")
 
 
 def show_question(question: str):
@@ -164,16 +163,16 @@ def page() -> None:
 
         newest = st.container()
         for number, turn in reversed(list(enumerate(state.turns))):
-            with show_question(turn["question"]):
+            with turn_box(turn["question"], number), show_question(turn["question"]):
                 show_answer(turn["answer"], store, number)
                 if turn["note"]:
-                    st.caption(turn["note"])
+                    st.caption(say(turn["answer"].language, turn["note"]))
         if state.turns and st.button("Start over", key="start_over", icon=":material/restart_alt:"):
             state.turns = []
             st.rerun()
 
         if question:
-            with newest, show_question(question):
+            with newest, turn_box(question, "new"), show_question(question):
                 note = limit_reached() if common.has_key() else ""
                 answer = answer_question(question, store)
             if answer is not None:

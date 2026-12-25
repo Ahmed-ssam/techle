@@ -12,11 +12,13 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from advisor import wording
+from advisor.arabic import in_english, is_arabic
 from advisor.builder import Build
 from advisor.data import Article, Product, Store
 from advisor.search import find, shortlist
 from advisor.specs import display_name
-from advisor.text import amounts_in, is_english, numbers_in, overstates, percents_in, words
+from advisor.text import amounts_in, is_english, new_numbers, numbers_in, overstates, percents_in, words
 
 # The specialists, in the order their results are shown.
 SPECIALISTS = {
@@ -51,7 +53,7 @@ class Plan(BaseModel):
 class Point(BaseModel):
     """One statement with the sources behind it."""
 
-    text: str = Field(description="One short sentence in English")
+    text: str = Field(description="One short sentence, in the language of answer_in")
     source_ids: list[str] = Field(description="IDs returned by your tools, for example A1b2c3")
 
 
@@ -86,6 +88,8 @@ class Desk:
     def __init__(self, store: Store, question: str, history: list[str], today: date):
         self.store = store
         self.question = question
+        self.asked = in_english(question)  # what the fixed rules read. The same text when the question is in English
+        self.language = wording.language_of(question)
         self.history = history
         self.today = today
         self.plan: Plan | None = None
@@ -97,6 +101,20 @@ class Desk:
         self._found: dict[str, tuple[list[Product], list[Product]]] = {}
         self._focus: list[Product] | None = None
         self._lock = Lock()
+
+    # ---------- the language of the answer ----------
+
+    def say(self, key: str, **values) -> str:
+        return wording.say(self.language, key, **values)
+
+    def money(self, value: float) -> str:
+        return wording.money(self.language, self.store.market, value)
+
+    def wrong_language(self, text: str) -> str:
+        """The language a text should have been in, or nothing when it is in the language of the question."""
+        if self.language == wording.AR:
+            return "" if is_arabic(text) else "Arabic"
+        return "" if is_english(text) else "English"
 
     # ---------- facts the tools hand out ----------
 
@@ -177,13 +195,13 @@ class Desk:
                 continue
             cited = [article for article in self.store.articles if article.id in point.source_ids]
             told = " ".join(f"{article.title} {article.excerpt} {article.published:%Y %B} {article.published.day}" for article in cited)
-            extra = sorted(numbers_in(point.text) - numbers_in(told))
+            extra = new_numbers(point.text, told)
             if cited and extra:
                 errors.append(f"{where} has {extra}, which its article does not say. Copy model names and numbers from the article")
             if any(overstates(article.title, point.text) for article in cited):
                 errors.append(f"{where} calls it announced or confirmed, but the article only reports it. Say it is a report or a rumor")
-            if not is_english(point.text):
-                errors.append(f"{where} must be written in English")
+            if point.text.strip() and (language := self.wrong_language(point.text)):
+                errors.append(f"{where} must be written in {language}")
         return errors
 
     def check_headline(self, text: str, chosen: list[Point], names: list[str]) -> list[str]:
@@ -193,20 +211,22 @@ class Desk:
             errors.append("the headline is empty")
         if len(text) > 220:
             errors.append("the headline is too long, write one short sentence")
-        asked = {number for line in (self.question, *self.history) for number in numbers_in(line)}
-        prices = {number for part in re.findall(r"[\d.,]*\d(?:\s?k\b)?", text) for number in numbers_in(part) if len(re.sub(r"\D", "", part)) > 4 or "," in part}
-        if percents_in(text) or (amounts_in(text) or prices) and not prices <= asked:
+        lines = [self.question, self.asked, *self.history, *map(in_english, self.history)]
+        asked = {number for line in lines for number in numbers_in(line)}
+        read = in_english(text)
+        # A number of its own is a price. The one in "i7-13700KF" is part of a name.
+        prices = {number for part in re.findall(r"(?<![\w-])\d[\d.,]*(?:\s?k\b|(?!\w))", read) for number in numbers_in(part) if len(re.sub(r"\D", "", part)) > 4 or "," in part}
+        if percents_in(read) or (amounts_in(read) or prices) and not prices <= asked:
             errors.append("take the prices and percentages out of the headline, the statements show them. Send the corrected headline again")
-        told = " ".join([self.question, *self.history, *names, *(point.text for point in chosen)])
-        extra = sorted(numbers_in(text) - numbers_in(told))
+        extra = new_numbers(text, " ".join([*lines, *names, *(point.text for point in chosen)]))
         if extra:
             errors.append(f"the headline has {extra}, which is in no statement and no product name")
-        if not is_english(text):
-            errors.append("the headline must be written in English")
+        if text.strip() and (language := self.wrong_language(text)):
+            errors.append(f"the headline must be written in {language}")
         return errors
 
     def names_product(self, text: str, product: Product) -> bool:
         """True when a sentence names this product well enough to recognise it."""
         name = [word for word in words(display_name(product)) if len(word) > 1][:5]
-        said = set(words(text))
+        said = set(words(text)) | set(words(in_english(text)))
         return sum(word in said for word in name) >= min(2, len(name))

@@ -126,6 +126,17 @@ def test_a_build_and_an_off_topic_question(app):
     assert not app.exception and "I can help with electronics" in html(app)
 
 
+def test_an_arabic_question_is_answered_in_arabic(app):
+    open_page(app, "ask")
+    ask(app, "جمعلي كمبيوتر للألعاب بـ 70 ألف جنيه")
+    page = html(app)
+    assert not app.exception and "اجمع هذا الجهاز" in page and "الإجمالي" in page and "66,900 جنيه" in page
+    assert "Total" not in page and "Build this" not in page
+    assert any("ما وجده كل وكيل" in box.label for box in app.expander)
+    ask(app, "Best laptop under 40,000 EGP")
+    assert not app.exception and "Buy it" in html(app) and "اجمع هذا الجهاز" in html(app)  # each answer keeps its own language
+
+
 def test_a_question_sent_from_the_news_page(app):
     app.session_state["pending"] = "What is new in phones this week?"
     open_page(app, "ask")

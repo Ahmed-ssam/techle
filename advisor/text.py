@@ -1,9 +1,9 @@
 """Reading amounts and product names in plain text, and checking what a model wrote."""
 
 import re
-from datetime import date
 from functools import lru_cache
 
+from advisor.arabic import FIRM, HEDGED, is_arabic, spell_out
 from advisor.categories import CATEGORIES, categories_in, is_build
 
 _NUMBER = r"(\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
@@ -24,6 +24,7 @@ _PRICE_RISE = re.compile(
     r"|\b(?:raise|raises|raising|higher|hikes?|increases?)\b.{0,40}\bprices?\b|\bmore expensive\b",
     re.IGNORECASE,
 )
+_UNIT = re.compile(r"(?<=\d)(?:gb|tb|hz|khz|mah|wh|w|mp|nm|mm|cm|inch|in|kg|fps|p|k|x)$")
 _WORDS = re.compile(r"[a-z0-9]+(?:[.+][a-z0-9]+)*\+?")
 
 # Words of a question that never name a product, even when a product has them in its name.
@@ -129,7 +130,9 @@ def tells_of_price_rise(title: str) -> bool:
 
 def overstates(title: str, text: str) -> bool:
     """True when a statement calls confirmed what its source only reports."""
-    return bool(_HEDGED.search(title) and _FIRM.search(text) and not _HEDGED.search(text))
+    plain = spell_out(text) if is_arabic(text) else ""
+    firm, hedged = _FIRM.search(text) or FIRM.search(plain), _HEDGED.search(text) or HEDGED.search(plain)
+    return bool(_HEDGED.search(title) and firm and not hedged)
 
 
 def numbers_in(text: str) -> set[str]:
@@ -138,19 +141,17 @@ def numbers_in(text: str) -> set[str]:
     return {word.strip(".") for word in re.findall(r"[a-z]*\d+(?:\.\d+)?[a-z]*", text)}
 
 
+def new_numbers(text: str, told: str) -> list[str]:
+    """Numbers in a text that are not in what it is based on. In Arabic the unit is a word of its own: "16GB" is "16 جيجابايت"."""
+    if not is_arabic(text):
+        return sorted(numbers_in(text) - numbers_in(told))
+    known = numbers_in(told) | numbers_in(spell_out(told))
+    known |= {_UNIT.sub("", number) for number in known}
+    return sorted(number for number in numbers_in(spell_out(text)) if number not in known and _UNIT.sub("", number) not in known)
+
+
 def is_english(text: str) -> bool:
     return not re.search(r"[\u0590-\u06ff\u0400-\u04ff\u3040-\u9fff]", text)
-
-
-def nice_date(value: date | str) -> str:
-    """21 December 2026."""
-    day = date.fromisoformat(value) if isinstance(value, str) else value
-    return f"{day.day} {day:%B %Y}"
-
-
-def join(items: list[str]) -> str:
-    """a, b and c."""
-    return items[0] if len(items) == 1 else f"{', '.join(items[:-1])} and {items[-1]}" if items else ""
 
 
 def topic_in(question: str) -> str | None:

@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Cairo:wght@400..800&display=swap");
 /* TECHLE. The design was drawn on a page 1536 pixels wide: --u is one of its pixels, and it shrinks with the window. */
 :root {
   --u: clamp(.84px, calc(100vw / 1536), 1.08px);
@@ -19,7 +20,7 @@
 .stApp .st-key-topbar { position: relative; box-sizing: border-box; min-height: calc(71 * var(--u)); flex-wrap: nowrap; margin-bottom: calc(-22 * var(--u)); z-index: 2; }
 .st-key-topbar::before { content: ""; position: absolute; inset: 0 -100vw; background: #FEFEFE; border-bottom: 1px solid #EEEBF8; box-shadow: 0 2px 10px rgba(70, 40, 160, .035); z-index: -1; }
 .st-key-brand { flex: none; margin-right: calc(50 * var(--u)); }
-.st-key-brand a { display: block; width: calc(232 * var(--u)); height: calc(69 * var(--u)); margin: calc(6 * var(--u)) 0 0 calc(-2 * var(--u)); padding: 0; background: url("app/static/logo.webp") left center / 100% 100% no-repeat !important; }
+.st-key-brand a { display: block; width: calc(232 * var(--u)); height: calc(69 * var(--u)); margin: 0 0 0 calc(-2 * var(--u)); padding: 0; background: url("app/static/logo.webp") left center / 100% 100% no-repeat !important; }
 .st-key-brand a * { font-size: 0 !important; color: transparent !important; }
 .st-key-menu { flex: 1 1 auto; min-width: 0; }
 .st-key-menu a[data-testid="stPageLink-NavLink"] { height: calc(41 * var(--u)); padding: 0 calc(18 * var(--u)) 0 calc(20 * var(--u)); gap: calc(10 * var(--u)); border-radius: calc(13 * var(--u)); background: none; }
@@ -131,7 +132,7 @@ h2.bar::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; wi
 .deals, .products { list-style: none; margin: 0; }
 .deals { padding: calc(7 * var(--u)) calc(20 * var(--u)) calc(7 * var(--u)) calc(13 * var(--u)) !important; }
 .deals .story { position: relative; grid-template-columns: calc(246 * var(--u)) minmax(0, 1fr) auto; margin: 0; padding: calc(7.6 * var(--u)) 0; }
-.cost { text-align: right; white-space: nowrap; line-height: 1.4; }
+.cost { text-align: end; white-space: nowrap; line-height: 1.4; }
 .cost strong { display: block; font-size: max(1.05rem, calc(20 * var(--u))); font-weight: 800; }
 .cost s { font-size: .86rem; color: var(--soft); }
 
@@ -179,7 +180,7 @@ h2.bar::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; wi
 .products .tile .mi { font-size: 1.6rem; }
 .products a, .build td a, .compare th a { color: var(--ink); font-weight: 700; line-height: 1.35; text-decoration: none; }
 .products small, .build small { display: block; margin-top: .12rem; font-size: .88rem; color: var(--soft); }
-.products .off, .compare .off { margin-left: .5rem; font-size: .84rem; font-weight: 700; color: #0B6B45; }
+.products .off, .compare .off { margin-inline-start: .5rem; font-size: .84rem; font-weight: 700; color: #0B6B45; }
 .compare { overflow-x: auto; padding: calc(8 * var(--u)) calc(20 * var(--u)); }
 .compare table { width: 100%; min-width: 34rem; border-collapse: collapse; }
 .compare th, .compare td { padding: .8rem 1rem .8rem 0; border: 0; border-bottom: 1px solid #EFECF8; text-align: left; vertical-align: top; line-height: 1.4; }
@@ -189,10 +190,10 @@ h2.bar::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; wi
 .compare strong { font-size: 1.12rem; }
 .compare td a { color: var(--deep); }
 .build { width: 100%; margin: 0; border-collapse: separate; border-spacing: 0; padding: calc(4 * var(--u)) calc(20 * var(--u)); }
-.build th, .build td { padding: .72rem 0; border: 0; border-top: 1px solid #EFECF8; text-align: left; vertical-align: top; line-height: 1.4; }
+.build th, .build td { padding: .72rem 0; border: 0; border-top: 1px solid #EFECF8; text-align: start; vertical-align: top; line-height: 1.4; }
 .build tbody tr:first-child > * { border-top: 0; }
-.build th { width: 8.5rem; padding-right: 1rem; font-weight: 500; color: var(--soft); }
-.build td:last-child { padding-left: 1rem; text-align: right; white-space: nowrap; font-weight: 700; }
+.build th { width: 8.5rem; padding-inline-end: 1rem; font-weight: 500; color: var(--soft); }
+.build td:last-child { padding-inline-start: 1rem; text-align: end; white-space: nowrap; font-weight: 700; }
 .build tfoot th, .build tfoot td { border-top: 2px solid #5B16CF; font-size: 1.15rem; font-weight: 800; color: var(--ink); }
 .notes { list-style: none; margin: 0; padding: .85rem 1.1rem !important; border-radius: 14px; background: #FFF6D6; color: #4A3800; line-height: 1.5; }
 .notes li { margin: 0; }
@@ -215,12 +216,23 @@ h2.bar::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; wi
 [data-testid="stChatMessage"] .notes { margin-top: 1.1rem; }
 .stApp [data-testid="stCaptionContainer"], .stApp [data-testid="stCaptionContainer"] p { color: var(--soft); opacity: 1; }
 
+/* An Arabic question and its answer. Figtree has no Arabic letters, Cairo adds them. */
+[class*="st-key-rtl_"] { direction: rtl; }
+[class*="st-key-rtl_"] :is(p, li, div, th, td, small, summary) { font-family: Figtree, Cairo, sans-serif; }
+[class*="st-key-rtl_"] :is([data-testid="stMarkdownContainer"], [data-testid="stHtml"]) { text-align: start; }
+[class*="st-key-rtl_"] summary [data-testid="stIconMaterial"] { transform: scaleX(-1); }
+[class*="st-key-rtl_"] .verdict { letter-spacing: 0; line-height: 1.5; }
+[class*="st-key-rtl_"] :is(.headline, .reasons li, .notes li) { line-height: 1.8; }
+[class*="st-key-rtl_"] a { direction: ltr; unicode-bidi: isolate; }
+[class*="st-key-rtl_"] [data-testid="stDataFrame"] { direction: ltr; }
+[class*="st-key-askbox_"] input { font-family: Figtree, Cairo, sans-serif; unicode-bidi: plaintext; text-align: start; }
+
 /* ---------- small windows ---------- */
 @media (max-width: 1000px) {
   :root { --u: .92px; --side: 1.1rem; }
   .stApp .st-key-topbar { flex-wrap: wrap; padding: .3rem 0 .5rem; row-gap: .2rem; }
   .st-key-topbar > :has(> .st-key-tools) { order: 2; margin-left: auto; }
-  .st-key-brand { margin-right: 0; }
+  .st-key-brand { margin-right: 0; min-height: 55px; }
   .st-key-brand a { width: 172px; height: 51px; }
   .st-key-tools { gap: .5rem; }
   .st-key-topbar > :has(> .st-key-menu) { order: 3; flex: 1 0 100%; }
@@ -260,7 +272,10 @@ h2.bar::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; wi
   .askhead p, .st-key-askbox_page .askhead p { max-width: 11.8rem; }
   .askhead img { width: 92px; right: 0; }
   .askhead h2, .askhead h1 { font-size: 1.3rem; }
-  .build tbody tr { display: grid; grid-template-columns: 1fr auto; }
-  .build tbody th { grid-column: 1 / -1; width: auto; padding-bottom: 0; }
+  .build, .build :is(tbody, tfoot) { display: block; }
+  .build tr { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .build tfoot td:nth-child(2) { display: none; }
+  .build th { width: auto; }
+  .build tbody th { grid-column: 1 / -1; padding-bottom: 0; }
   .build tbody td { border-top: 0; padding-top: .1rem; }
 }

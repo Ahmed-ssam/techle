@@ -5,7 +5,8 @@ import streamlit as st
 import ui
 from advisor.categories import CATEGORIES
 from advisor.search import one_per_name, rank_of
-from advisor.text import nice_date, words
+from advisor.text import words
+from advisor.wording import EN, nice_date
 from views import common
 
 PRODUCTS = 40
@@ -49,4 +50,4 @@ def page() -> None:
         return
     st.html(ui.products_html(shown[:PRODUCTS], store.market))
     more = f"Showing {PRODUCTS} of {len(shown)}. " if len(shown) > PRODUCTS else ""
-    st.caption(f"{more}Read from the stores on {nice_date(max(item.seen_on for item in pool))}. Discounts are against each store's own regular price.")
+    st.caption(f"{more}Read from the stores on {nice_date(EN, max(item.seen_on for item in pool))}. Discounts are against each store's own regular price.")

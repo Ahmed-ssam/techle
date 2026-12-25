@@ -14,7 +14,7 @@
 
 **TECHLE** is one place for everything new in electronics: phones, laptops, headphones, earbuds, speakers, keyboards, mice, printers and PC parts. It collects the news, compares what stores in Egypt charge, and has a team of nine AI agents that answers questions such as *"Best laptop under 40,000 EGP for university"*.
 
-Every answer names its sources. Prices are in Egyptian pounds and come from the stores' own pages.
+Ask in English or in Arabic, and the answer comes in the same language. Every answer names its sources. Prices are in Egyptian pounds and come from the stores' own pages.
 
 <div align="center">
 <img src="assets/readme/features.svg" alt="Tech news from 15 sites, nine AI agents, prices from six stores in Egypt, a PC builder, comparisons, and no invented numbers." width="100%">
@@ -57,11 +57,13 @@ The job saves the result in [`data/`](data), and the live app reads the new file
 <img src="assets/readme/agents.svg" alt="Your question goes to the supervisor, which picks up to four of seven specialists. The advisor weighs their findings and gives one answer with sources." width="100%">
 </div>
 
-1. **The supervisor makes a plan.** It takes the product, the budget, the use and the features you want from the question and from your last three questions, and picks up to four specialists. Fixed rules read the question too: if you wrote 40,000, the plan says 40,000. A question that is not about electronics ends here.
+1. **The supervisor makes a plan.** It takes the product, the budget, the use and the features you want from the question and from your last three questions, and picks up to four specialists. Fixed rules read the question too: if you wrote 40,000, or "٤٠ ألف" in Arabic, the plan says 40,000. A question that is not about electronics ends here.
 2. **The app prepares the facts.** Before a specialist is asked, the app looks up what it needs: the newest stories for one agent, finished sentences with prices or specs for another.
 3. **The specialists work at the same time.** Each one saves up to four findings that matter for your question.
 4. **The advisor decides.** It gets all the findings and a list of products, the best fitting ones first. Its answer is one of five: buy, wait, the price you found is too high, a PC build, or information. It writes one headline and chooses the sentences that support it.
 5. **The page shows the answer** with its sources, the alternatives, and what each agent found. If somebody asks the same question again that day and the data has not changed, the saved answer is shown.
+
+**The language.** An answer is in the language of its question. The rules read an Arabic question by putting its words into English first ([`arabic.py`](advisor/arabic.py)), so both languages share the same rules. The sentences with prices and specs exist in both languages ([`wording.py`](advisor/wording.py)), and the agents are told which one to write in. Names of products and stores, and headlines of stories, stay as they are.
 
 **An example.** *"Best laptop under 40,000 EGP for university"* becomes: laptop, 40,000, study. The supervisor sends it to Prices, Specs and Reviews, and the advisor picks one laptop within the budget and names the store that sells it.
 
@@ -86,6 +88,7 @@ The job saves the result in [`data/`](data), and the live app reads the new file
 - A rumor may not be called confirmed.
 - The headline may not contain a price or a percentage, only the budget you wrote.
 - "Buy" is refused for a product above your budget.
+- The answer must be in the language of the question.
 
 When a check fails, the agent is told what is wrong and corrects it. If an agent still does not finish, fixed rules do its part and the page says so.
 
@@ -156,6 +159,7 @@ When a check fails, the agent is told what is wrong and corrects it. If an agent
 | Build me a gaming PC for 60,000 | A list of parts that fit, with the total |
 | I found an RTX 5060 for 25,000, is that fair? | The same product in the stores, and a clear yes or no |
 | What is new in phones this week? | A short summary with links |
+| عايز سماعة لاسلكية بأقل من 6000 جنيه | An answer in Arabic, laid out from right to left |
 
 ## Good to know
 
@@ -163,7 +167,7 @@ When a check fails, the agent is told what is wrong and corrects it. If an agent
 - "% off" compares with the store's own regular price, not with other stores.
 - The power a PC draws is an estimate. The builder does not know the length of a graphics card or the height of a cooler.
 - Graphics card performance and US launch prices are a snapshot from December 2026.
-- You can ask in Arabic too. The agents understand it and answer in English. The fixed rules, which take over when the daily limit is reached, only understand English.
+- Questions and answers can be in Arabic. The rest of the app is in English.
 - There are no accounts. Saved stories stay in your own browser.
 
 <details>

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, timedelta, timezone
 from html import escape
 from typing import TYPE_CHECKING
@@ -10,12 +11,14 @@ from advisor.builder import LABELS, Build
 from advisor.categories import CATEGORIES, GROUPS
 from advisor.data import Article, Market, Product
 from advisor.specs import display_name, short_name, specs_of
-from advisor.text import nice_date
+from advisor.wording import AR, EN, listed, money, nice_date, say, spec
 
 if TYPE_CHECKING:
     from advisor.graph import Answer
 
-VERDICTS = {"buy": "Buy it", "wait": "Wait", "skip": "Don't pay that", "build": "Build this", "info": "In short"}
+VERDICTS = {"buy": "buy", "wait": "wait", "skip": "skip", "build": "make", "info": "info"}  # the sentence of each verdict
+# A name, a price or a headline in Latin letters or digits inside an Arabic sentence.
+_LATIN = re.compile(r"[A-Za-z0-9$“](?:[^\u0600-\u06ff]*[A-Za-z0-9%+)”\"!?])?")
 KINDS = {"news": "News", "launch": "Launch", "leak": "Rumor or leak", "review": "Review", "guide": "Guide"}
 # Names of Material Symbols, the icon font that comes with Streamlit.
 ICONS = {
@@ -35,6 +38,20 @@ def link(url: str, text: str, css: str = "", full: bool = False) -> str:
     style = f' class="{css}"' if css else ""
     style += f' title="{escape(text)}"' if full else ""  # a long headline is cut after two lines
     return f'<a{style} href="{escape(url)}" target="_blank" rel="noopener noreferrer">{escape(text)}</a>'
+
+
+def sentence(text: str, language: str = EN) -> str:
+    """Text of an answer. In an Arabic one every Latin name keeps its own direction, so "S26+" does not become "+S26"."""
+    if language != AR:
+        return escape(text)
+    out, end = [], 0
+    for found in _LATIN.finditer(text):
+        name = found.group()
+        if name.endswith(")") and name.count(")") > name.count("("):
+            name = name[:-1]  # this one closes a bracket of the Arabic text
+        out += [escape(text[end:found.start()]), f'<bdi dir="ltr">{escape(name)}</bdi>']
+        end = found.start() + len(name)
+    return "".join([*out, escape(text[end:])])
 
 
 def heading(plain: str, colored: str, text: str = "") -> str:
@@ -115,18 +132,18 @@ def short_list_html(stories: list[Article], now: datetime) -> str:
 # ---------- prices ----------
 
 
-def products_html(products: list[Product], market: Market) -> str:
+def products_html(products: list[Product], market: Market, language: str = EN) -> str:
     rows = []
     for item in products:
-        specs = specs_of(item.category, item.name).line()
+        specs = listed(language, [spec(language, label, value) for label, value in specs_of(item.category, item.name).shown])
         # Stores put the specs into the names of these, and they are written out below.
         name = display_name(item) if item.category in ("laptop", "phone") else short_name(item.name)
-        was = f"<s>{escape(market.money(item.was))}</s>" if item.discount_pct else ""
-        off = f'<b class="off">{item.discount_pct}% off</b>' if item.discount_pct else ""
+        was = f"<s>{escape(money(language, market, item.was))}</s>" if item.discount_pct else ""
+        off = f'<b class="off">{say(language, "off", percent=item.discount_pct)}</b>' if item.discount_pct else ""
         rows.append(
             f'<li><span class="tile">{icon(ICONS[CATEGORIES[item.category].group])}</span>'
-            f'<div class="what">{link(item.url, name)}{f"<small>{escape(specs)}</small>" if specs else ""}</div>'
-            f'<div class="cost"><strong>{escape(market.money(item.price))}</strong>{was}{off}<small>{escape(item.store)}</small></div></li>'
+            f'<div class="what">{link(item.url, name)}{f"<small>{sentence(specs, language)}</small>" if specs else ""}</div>'
+            f'<div class="cost"><strong>{escape(money(language, market, item.price))}</strong>{was}{off}<small>{escape(item.store)}</small></div></li>'
         )
     return f'<ul class="products">{"".join(rows)}</ul>'
 
@@ -161,44 +178,52 @@ def compare_html(products: list[Product], reviews: dict[str, list[Article]], mar
 
 def answer_html(answer: Answer, product: Product | None, market: Market) -> str:
     """The verdict, what to buy and for how much, the reasons with their sources, and the warnings."""
-    advice = answer.advice
-    parts = [f'<div class="verdict">{VERDICTS[advice.verdict]}</div>', f'<div class="headline">{escape(advice.headline)}</div>']
+    advice, language = answer.advice, answer.language
+    parts = [f'<div class="verdict">{say(language, VERDICTS[advice.verdict])}</div>', headline_html(advice.headline, language)]
     build = next((item for item in answer.builds if item.id == advice.build_id), None)
     if product is not None:
-        parts.append(products_html([product], market))
+        parts.append(products_html([product], market, language))
     if build is not None:
-        parts.append(build_html(build, market))
+        parts.append(build_html(build, market, language))
     if advice.reasons:
-        parts.append(points_html(advice.reasons, answer.sources))
+        parts.append(points_html(advice.reasons, answer.sources, language))
     if advice.notes:
-        parts.append(notes_html(advice.notes))
+        parts.append(notes_html(advice.notes, language))
     return "".join(parts)
 
 
-def notes_html(notes: list[str]) -> str:
-    return f'<ul class="notes">{"".join(f"<li>{escape(note)}</li>" for note in notes)}</ul>'
+def headline_html(text: str, language: str = EN) -> str:
+    return f'<div class="headline">{sentence(text, language)}</div>'
 
 
-def build_html(build: Build, market: Market) -> str:
+def notes_html(notes: list[str], language: str = EN) -> str:
+    return f'<ul class="notes">{"".join(f"<li>{sentence(note, language)}</li>" for note in notes)}</ul>'
+
+
+def build_html(build: Build, market: Market, language: str = EN) -> str:
     """The parts of a PC as a receipt."""
     rows = "".join(
-        f"<tr><th>{LABELS[part.kind]}</th><td>{link(part.product.url, display_name(part.product, 70))}<small>{escape(part.product.store)}</small></td>"
-        f"<td>{escape(market.money(part.product.price))}</td></tr>"
+        f"<tr><th>{say(language, LABELS[part.kind])}</th><td>{link(part.product.url, display_name(part.product, 70))}<small>{escape(part.product.store)}</small></td>"
+        f"<td>{escape(money(language, market, part.product.price))}</td></tr>"
         for part in build.parts
     )
-    return f'<table class="build"><tbody>{rows}</tbody><tfoot><tr><th>Total</th><td></td><td>{escape(market.money(build.total))}</td></tr></tfoot></table>'
+    total = f'<tr><th>{say(language, "total")}</th><td></td><td>{escape(money(language, market, build.total))}</td></tr>'
+    return f'<table class="build"><tbody>{rows}</tbody><tfoot>{total}</tfoot></table>'
 
 
-def points_html(points, sources: dict) -> str:
+def points_html(points, sources: dict, language: str = EN) -> str:
     """Statements, each with links to the sources behind it."""
     rows = []
     for point in points:
         links = [
-            link(sources[key].url, _source_name(sources[key], point.text)) + (f", {nice_date(sources[key].date)}" if sources[key].date else "")
+            listed(language, [
+                link(sources[key].url, _source_name(sources[key], point.text)),
+                *([nice_date(language, sources[key].date)] if sources[key].date else []),
+            ])
             for key in point.source_ids
             if key in sources
         ]
-        rows.append(f'<li>{escape(point.text)}<span class="from">{"<br>".join(dict.fromkeys(links))}</span></li>')
+        rows.append(f'<li>{sentence(point.text, language)}<span class="from">{"<br>".join(dict.fromkeys(links))}</span></li>')
     return f'<ul class="reasons">{"".join(rows)}</ul>'
 
 
