@@ -56,6 +56,7 @@ def page() -> None:
         with st.container(key="hero_actions", horizontal=True, gap="small"):
             st.html(f'<a class="cta" href="#headlines">{ui.icon("newsmode")}Today’s News{ui.icon("arrow_forward")}</a>', width="content")
             st.page_link(state.pages["ask"], label="Ask TECHLE AI", icon=":material/auto_awesome:")
+        common.tickle()
 
     with st.container(key="tabs", horizontal=True, gap="small", wrap=False):
         section = common.section_tabs("section")

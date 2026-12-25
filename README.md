@@ -4,6 +4,10 @@
 
 <br><br>
 
+<a href="https://techle.streamlit.app"><img src="assets/readme/tickle.svg" alt="Let’s Start Techling 😂🪶 Krr krr krr" width="520"></a>
+
+<br><br>
+
 <a href="https://techle.streamlit.app"><img src="assets/readme/btn-try.svg" alt="Try TECHLE live. Opens the app, nothing to install." height="72"></a>
 
 <sub>The demo sleeps when nobody uses it for a while. If it is asleep, click the button on the page and wait about a minute.</sub>
@@ -169,6 +173,7 @@ When a check fails, the agent is told what is wrong and corrects it. If an agent
 - Graphics card performance and US launch prices are a snapshot from December 2026.
 - Questions and answers can be in Arabic. The rest of the app is in English.
 - There are no accounts. Saved stories stay in your own browser.
+- The robot is ticklish. Press its speech bubble on the News page to hear it giggle.
 
 <details>
 <summary><b>Where the prices and news come from</b></summary>

@@ -70,6 +70,11 @@
 .st-key-hero_actions a p { font-size: calc(20.6 * var(--u)); font-weight: 800; letter-spacing: -.015em; color: #3D0BA8; }
 .st-key-hero_actions a [data-testid="stIconMaterial"] { font-size: calc(28 * var(--u)); color: #5316CC; }
 .cta:hover, .st-key-hero_actions a:hover { filter: brightness(1.07); }
+/* The robot's speech bubble (assets/tickle.css) floats over the picture. A press makes the picture giggle. */
+[data-testid="stLayoutWrapper"]:has(> .st-key-tickle) { position: absolute; top: calc(8 * var(--u)); right: calc(22 * var(--u)); width: auto; z-index: 1; }
+.st-key-hero[data-giggle]::after { animation: giggle .135s ease-in-out 6 alternate; }
+@keyframes giggle { from { rotate: -.5deg; } to { rotate: .5deg; translate: 0 calc(-3 * var(--u)); } }
+@media (prefers-reduced-motion: reduce) { .st-key-hero[data-giggle]::after { animation: none; } }
 .heading { padding-top: calc(34 * var(--u)); }
 .heading h1 { font-size: max(2rem, calc(50 * var(--u))); line-height: 1.12; }
 .heading p { margin: .5rem 0 0; max-width: 62ch; font-size: max(1rem, calc(19 * var(--u))); font-weight: 500; line-height: 1.4; color: var(--soft); }
@@ -246,6 +251,7 @@ h2.bar::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; wi
   .cta, .stApp .st-key-hero_actions a[data-testid="stPageLink-NavLink"] { width: 100%; padding: 0 .3rem; gap: .45rem; font-size: .96rem; }
   .st-key-hero_actions a p { font-size: .96rem; }
   .cta .mi, .st-key-hero_actions a [data-testid="stIconMaterial"] { font-size: 1.35rem; }
+  [data-testid="stLayoutWrapper"]:has(> .st-key-tickle) { position: static; align-self: center; margin: .2rem 0 -.5rem; }
   .compare table { min-width: 27rem; }
   .compare tbody th { width: 5rem; }
   .st-key-tabs [data-testid="stButtonGroup"] > div:last-child, .st-key-tabs [data-testid="stButtonGroup"] [role="radiogroup"], .st-key-kinds [data-testid="stButtonGroup"] > div:last-child, .st-key-kinds [data-testid="stButtonGroup"] [role="radiogroup"] { overflow-x: auto; scrollbar-width: none; flex-wrap: nowrap; }

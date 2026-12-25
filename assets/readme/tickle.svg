@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 188" width="664" height="188" role="img" aria-label="Let’s Start Techling. Krr krr krr.">
+<title>Let’s Start Techling. Krr krr krr.</title>
+<style>
+.robot { transform-origin: 90px 105px; animation: shake 3.6s ease-in-out infinite; }
+@keyframes shake { 0%,24%,100% { transform: none; } 3%,9%,15%,21% { transform: rotate(-4deg) translateY(-2px); } 6%,12%,18% { transform: rotate(4deg) translateY(1px); } }
+.krr { transform-box: fill-box; transform-origin: center; animation: krr 3.6s ease-out infinite; }
+@keyframes krr { 0%,8%,100% { transform: none; } 3% { transform: translateY(-7px) scale(1.3) rotate(-6deg); } }
+.laugh, .feather { transform-box: fill-box; }
+.laugh { transform-origin: center; animation: laugh 3.6s ease-in-out infinite; }
+@keyframes laugh { 0%,7.5%,15%,24%,100% { transform: none; } 3.7%,11%,19% { transform: translateY(-4px) rotate(-14deg) scale(1.12); } }
+.feather { transform-origin: 20% 90%; animation: feather 3.6s ease-in-out infinite; }
+@keyframes feather { 0%,24%,100% { transform: none; } 3%,9%,15%,21% { transform: rotate(-22deg); } 6%,12%,18% { transform: rotate(24deg); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+</style>
+<defs><linearGradient id="back" x1="0" y1=".2" x2=".9" y2="1"><stop offset="0" stop-color="#5f33f6"/><stop offset=".5" stop-color="#4413c8"/><stop offset=".8" stop-color="#5317e0"/><stop offset="1" stop-color="#3f12bd"/></linearGradient><linearGradient id="ring" x1=".08" y1=".12" x2=".98" y2=".52"><stop offset="0" stop-color="#f3eeff"/><stop offset=".4" stop-color="#e2d7ff"/><stop offset=".68" stop-color="#a68dff"/><stop offset="1" stop-color="#6444f4"/></linearGradient><linearGradient id="ring2" x1=".45" y1=".55" x2=".4" y2="1"><stop offset="0" stop-color="#a99aff" stop-opacity="0"/><stop offset="1" stop-color="#a596ff"/></linearGradient><linearGradient id="band" x1="0" y1=".7" x2="1" y2=".2"><stop offset="0" stop-color="#6a56c8" stop-opacity=".15"/><stop offset=".22" stop-color="#7a68e0" stop-opacity=".6"/><stop offset=".6" stop-color="#3d2f8e" stop-opacity=".55"/><stop offset="1" stop-color="#2a1f6e" stop-opacity=".1"/></linearGradient><linearGradient id="glass" x1="0" y1=".6" x2="1" y2=".3"><stop offset="0" stop-color="#7cc4ff"/><stop offset="1" stop-color="#4a80ea"/></linearGradient><linearGradient id="eye" x1="0" y1="0" x2="1" y2=".4"><stop offset="0" stop-color="#45c9ff"/><stop offset="1" stop-color="#2fa8fb"/></linearGradient><linearGradient id="lip" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#dc2fa0"/><stop offset="1" stop-color="#ff43b6"/></linearGradient><linearGradient id="fist" x1=".55" y1="0" x2=".45" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#ece5ff"/><stop offset="1" stop-color="#c3b5fb"/></linearGradient><linearGradient id="grip" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d3bff"/><stop offset=".5" stop-color="#5a25ee"/><stop offset="1" stop-color="#4c16dc"/></linearGradient><linearGradient id="sun" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#ffe12e"/><stop offset="1" stop-color="#fdcb14"/></linearGradient></defs>
+<g class="robot"><g transform="translate(-190 -34) scale(.5)"><g transform="translate(425 85) scale(.25)">
+<path fill="#3817b0" d="M1000 945L1050 985L955 1088L912 1048z"/>
+<g transform="translate(1005 1042) rotate(42)"><path fill="url(#grip)" d="M34-92H255C312-92 350-50 350 0S312 92 255 92H34C10 92 0 80 0 60V-60C0-80 10-92 34-92z"/><path fill="#3a10b4" fill-opacity=".85" d="M8 4C90-4 190-6 262 8C292 26 280 58 246 64C160 72 80 66 14 62z"/><path fill="none" stroke="#8d6bff" stroke-opacity=".55" stroke-width="5" stroke-linecap="round" d="M40-84H250"/></g>
+<ellipse cx="530" cy="720" rx="492" ry="475" fill="url(#back)"/>
+<ellipse cx="575" cy="684" rx="480" ry="440" fill="#2f0f9c" fill-opacity=".55"/>
+<ellipse cx="587" cy="660" rx="475" ry="433" fill="url(#ring)"/><ellipse cx="587" cy="660" rx="475" ry="433" fill="url(#ring2)"/>
+<ellipse cx="587" cy="660" rx="473" ry="431" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="4"/>
+<ellipse cx="605" cy="650" rx="398" ry="347" fill="#3c22b6"/>
+<ellipse cx="596" cy="661" rx="389" ry="338" fill="#020624"/>
+<path fill="url(#band)" d="M255 690C262 540 360 395 640 378C740 372 835 412 892 480C800 455 650 455 560 470C430 495 335 560 320 672z"/>
+<path fill="url(#glass)" d="M360 492C358 474 372 464 392 455C440 432 490 410 540 400C585 393 612 420 626 446C630 462 620 472 604 473C540 476 470 496 412 532C392 545 374 540 367 524C362 512 361 502 360 492z"/>
+<g fill="none" stroke="url(#eye)" stroke-width="51" stroke-linecap="round"><path d="M357 722C361 662 400 639 446 640C482 641 506 658 518 675"/><path d="M693 622C698 570 734 550 776 551C808 552 832 570 844 589"/></g>
+<g><path fill="url(#lip)" d="M570 782C618 780 660 765 702 742C724 731 738 742 740 768C741 828 700 876 644 877C592 877 555 842 545 806C541 790 552 782 570 782z"/><path fill="#ff63c4" fill-opacity=".45" d="M586 846C612 812 676 806 716 828C700 860 672 877 644 877C620 877 600 865 586 846z"/></g>
+<path fill="#210d78" d="M812 868C812 800 872 730 985 726C1075 724 1118 790 1118 846C1118 885 1100 906 1080 906C1062 906 1050 896 1047 878C1044 915 1022 936 998 936C975 936 957 922 951 904C955 926 946 942 928 942C904 942 886 922 880 902C882 920 880 934 862 934C834 934 812 902 812 868z" transform="translate(1 17)"/>
+<path fill="url(#fist)" d="M812 868C812 800 872 730 985 726C1075 724 1118 790 1118 846C1118 885 1100 906 1080 906C1062 906 1050 896 1047 878C1044 915 1022 936 998 936C975 936 957 922 951 904C955 926 946 942 928 942C904 942 886 922 880 902C882 920 880 934 862 934C834 934 812 902 812 868z"/>
+<path fill="none" stroke="#6b52cc" stroke-width="7" stroke-linecap="round" d="M880 902C864 862 872 830 894 814M951 904C938 868 946 838 970 824M1047 878C1041 870 1045 862 1051 862"/>
+<g fill="url(#sun)"><path d="M869.5 83.4L851.4 197.4A29 29 0 0 0 906.9 212.8L950.0 105.7A42 42 0 1 0 869.5 83.4z"/><path d="M1041.2 114.8L954.0 242.0A23 23 0 0 0 988.5 272.0L1102.6 168.3A41 41 0 1 0 1041.2 114.8z"/><path d="M1149.1 258.4L1025.6 318.6A26 26 0 0 0 1042.4 367.4L1176.9 339.1A43 43 0 1 0 1149.1 258.4z"/></g>
+</g></g></g>
+<path d="M226 26H624A24 24 0 0 1 648 50V122A24 24 0 0 1 624 146H226A24 24 0 0 1 202 122V104C194 103 186 98 181 90C190 91 197 89 202 84V50A24 24 0 0 1 226 26z" fill="#fff" stroke="#7B3FD8" stroke-width="3" stroke-linejoin="round"/>
+<text x="228" y="84" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="33" font-weight="800" fill="#3D0BA8" textLength="304" lengthAdjust="spacingAndGlyphs">Let’s Start Techling</text>
+<text class="laugh" x="541" y="84" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif" font-size="33">😂</text>
+<text class="feather" x="585" y="84" font-family="'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif" font-size="33">🪶</text>
+<text class="krr" style="animation-delay:0.00s" x="375" y="121" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#7A2BE8" text-anchor="middle">Krr</text><text class="krr" style="animation-delay:0.27s" x="425" y="121" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#7A2BE8" text-anchor="middle">krr</text><text class="krr" style="animation-delay:0.54s" x="473" y="121" font-family="Figtree, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="25" font-weight="700" fill="#7A2BE8" text-anchor="middle">krr</text>
+</svg>

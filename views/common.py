@@ -11,6 +11,7 @@ from advisor import data
 from advisor.data import Article, Store, load_store
 from advisor.text import words
 
+ROOT = Path(__file__).resolve().parent.parent
 FIRST_STORIES = 8
 MORE_STORIES = 10
 MAX_SAVED = 200
@@ -103,6 +104,19 @@ def new_stories(store: Store) -> list[Article]:
 
 
 # ---------- pieces of a page ----------
+
+SLOGAN = "Let’s Start Techling"
+_BUBBLE = f"""<button type="button" title="Press to tickle the robot. It makes a sound.">
+{SLOGAN} <span class="emoji laugh" aria-hidden="true">😂</span><span class="emoji feather" aria-hidden="true">🪶</span>
+<span class="krr"><i>Krr</i> <i>krr</i> <i>krr</i></span></button>"""
+
+
+def tickle() -> None:
+    """What the robot says at the top of the first page. A press makes it giggle, in the browser only."""
+    look, act = ((ROOT / "assets" / name).read_text(encoding="utf-8") for name in ("tickle.css", "tickle.js"))
+    bubble = st.components.v2.component("techle_tickle", html=_BUBBLE, css=look, js=act)
+    with st.container(key="tickle", width="content"):
+        bubble(key="tickle_here", width="content", height="content")
 
 
 def section_tabs(key: str) -> str:

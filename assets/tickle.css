@@ -1,0 +1,19 @@
+/* The speech bubble of the robot. Its --u is one pixel of the design, as in style.css. */
+button { position: relative; display: block; margin: 0; padding: calc(9 * var(--u)) calc(18 * var(--u)) calc(10 * var(--u)); border: calc(1.6 * var(--u)) solid #7B3FD8; border-radius: calc(20 * var(--u)); background: #fff; color: #3D0BA8; font-family: inherit; font-size: calc(19.5 * var(--u)); font-weight: 800; line-height: 1.25; letter-spacing: -.012em; text-align: center; white-space: nowrap; cursor: pointer; box-shadow: 0 calc(6 * var(--u)) calc(18 * var(--u)) rgba(90, 24, 214, .14); transform-origin: 12% 110%; -webkit-tap-highlight-color: transparent; }
+button::before { content: ""; position: absolute; left: calc(26 * var(--u)); bottom: calc(-8.4 * var(--u)); width: calc(14 * var(--u)); height: calc(14 * var(--u)); border: solid #7B3FD8; border-width: 0 calc(1.6 * var(--u)) calc(1.6 * var(--u)) 0; border-bottom-right-radius: calc(4 * var(--u)); background: #fff; transform: skewX(24deg) rotate(45deg); }
+button:hover { background: #FBF9FF; }
+button:hover::before { background: #FBF9FF; }
+button:focus-visible { outline: 3px solid #B79BF5; outline-offset: 3px; }
+.krr { display: block; font-size: .82em; font-weight: 700; color: #7A2BE8; }
+.krr i { display: inline-block; font-style: normal; }
+.emoji { display: inline-block; font-family: "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji", sans-serif; font-weight: 400; letter-spacing: 0; }
+button[data-giggle] .krr i { animation: krr .27s ease-out both; }
+button[data-giggle] .krr i:nth-child(2) { animation-delay: .27s; }
+button[data-giggle] .krr i:nth-child(3) { animation-delay: .54s; }
+button[data-giggle] .laugh { animation: laugh .27s ease-in-out 3; }
+button[data-giggle] .feather { animation: feather .18s ease-in-out 5 alternate; transform-origin: 20% 90%; }
+@keyframes krr { 40% { transform: translateY(-.28em) scale(1.28) rotate(-6deg); } }
+@keyframes laugh { 50% { transform: translateY(-.14em) rotate(-14deg) scale(1.12); } }
+@keyframes feather { from { transform: rotate(-22deg); } to { transform: rotate(24deg); } }
+@media (max-width: 1000px) { button { font-size: 1.02rem; } }
+@media (prefers-reduced-motion: reduce) { button[data-giggle] * { animation: none; } }

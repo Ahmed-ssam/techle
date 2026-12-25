@@ -193,6 +193,16 @@ def test_text_from_outside_cannot_add_markup():
     assert "<script" not in page and "<i>s" not in page
 
 
+def test_the_robot_can_be_tickled(app):
+    from views import common
+
+    for piece in ("Let’s Start Techling", "😂", "🪶", "<i>Krr</i> <i>krr</i> <i>krr</i>"):
+        assert piece in common._BUBBLE
+    assert len(app.run().get("bidi_component")) == 2  # the bubble, and what the browser keeps
+    open_page(app, "prices")
+    assert not app.exception and len(app.get("bidi_component")) == 1
+
+
 def test_every_section_has_an_icon():
     from advisor.categories import GROUPS
 
