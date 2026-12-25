@@ -233,6 +233,17 @@ h2.bar::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; wi
 [class*="st-key-askbox_"] input { font-family: Figtree, Cairo, sans-serif; unicode-bidi: plaintext; text-align: start; }
 
 /* ---------- small windows ---------- */
+/* Small laptops. --u stops shrinking at 1290 pixels to keep the stories readable, but what sits beside a picture or in one row must keep shrinking, or it overlaps. */
+@media (min-width: 1001px) and (max-width: 1290px) {
+  .st-key-topbar, .st-key-hero, .st-key-tabs, [class*="st-key-askbox_"] { --u: calc(100vw / 1536); }
+  .st-key-menu a p, .st-key-tabs button p { font-size: max(12.5px, calc(17.6 * var(--u))); }
+  .stApp .st-key-menu a[data-testid="stPageLink-NavLink"] { padding: 0 calc(15 * var(--u)); gap: calc(8 * var(--u)); }
+  .st-key-tabs [data-testid="stButtonGroup"] button { padding: 0 calc(12 * var(--u)); min-width: 0; }
+  .st-key-tabs button[data-testid="stPopoverButton"] { padding: 0 calc(12 * var(--u)); min-width: calc(92 * var(--u)); }
+  .askhead p { font-size: max(12.5px, calc(17 * var(--u))); }
+  [class*="st-key-askbox_"]:not(.st-key-askbox_page) .askhead p { max-width: calc(322 * var(--u)); }
+  [class*="st-key-askbox_"]:not(.st-key-askbox_page) .askhead img { top: 0; right: calc(4 * var(--u)); width: calc(182 * var(--u)); }
+}
 @media (max-width: 1000px) {
   :root { --u: .92px; --side: 1.1rem; }
   .stApp .st-key-topbar { flex-wrap: wrap; padding: .3rem 0 .5rem; row-gap: .2rem; }
