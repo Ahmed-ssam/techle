@@ -4,9 +4,9 @@
 
 <br><br>
 
-<a href="https://techle-hub.onrender.com"><img src="assets/readme/btn-try.svg" alt="Try TECHLE live. Opens the app, nothing to install." height="72"></a>
+<a href="https://techle.streamlit.app"><img src="assets/readme/btn-try.svg" alt="Try TECHLE live. Opens the app, nothing to install." height="72"></a>
 
-<sub>The demo sleeps when nobody uses it, so the first visit can take about a minute.</sub>
+<sub>The demo sleeps when nobody uses it for a while. If it is asleep, click the button on the page and wait about a minute.</sub>
 
 </div>
 
@@ -53,6 +53,49 @@ The buttons at the top search everything, show what is new since your last visit
 
 **The agents never write a price or a spec themselves.** Those sentences are prepared from the collected data, and the agents choose which of them matter. What they do write, such as the summary of a story, is checked before it is saved: the source must exist, the numbers must be in it, and a rumor may not become a fact. If an agent fails, fixed rules do its part.
 
+## Why LangGraph, LangChain and Docker
+
+<div align="center">
+<img src="assets/readme/stack.svg" alt="Docker holds the whole app. Inside it, the pages send a question to LangGraph, which decides which agents work and in which order. LangChain builds each agent." width="100%">
+</div>
+
+| Tool | Its job in TECHLE | Where |
+|---|---|---|
+| **LangGraph** | Connects the nine agents and runs them in the right order | [`advisor/graph.py`](advisor/graph.py) |
+| **LangChain** | Builds each agent: its model, its instructions and its tools | [`advisor/graph.py`](advisor/graph.py), [`advisor/tools.py`](advisor/tools.py), [`advisor/models.py`](advisor/models.py) |
+| **Docker** | Packs the whole app so that it runs the same on every computer | [`Dockerfile`](Dockerfile), [`compose.yaml`](compose.yaml), [`tests.yml`](.github/workflows/tests.yml) |
+
+### LangGraph: the order of the work
+
+**How we use it.** Each agent is a node in a graph. The supervisor runs first, and its plan decides which specialists come next. They run at the same time, and the advisor starts when all of them are done. A question that is not about electronics ends right after the supervisor.
+
+**Why we chose it.**
+
+- **The path is different for each question.** "What is new in phones?" needs one specialist, "Which laptop should I buy?" needs three. The graph follows the plan instead of a fixed list of steps.
+- **Less waiting.** The specialists do not wait for each other, and we did not have to write the code that starts them together and collects their results.
+- **You can see the progress.** The graph reports each agent as it finishes, and the page shows it.
+
+### LangChain: the agents themselves
+
+**How we use it.** `create_agent` puts together a model, the agent's instructions and its tools. The tools are ordinary Python functions, for example `search_products`, `search_articles` and `submit_advice`. Each `submit` tool checks what the agent hands in. When something is wrong, it answers with an error, and the agent corrects it.
+
+**Why we chose it.**
+
+- **It runs the conversation between the model and its tools:** ask the model, run the tool it picked, give it the result, and repeat until the work is done.
+- **We can step in between.** A small piece of middleware moves an agent to another model when the first one reaches its limit, and stops the agent as soon as its result is saved.
+- **Models can be swapped.** All models look the same to our code. That is why the demo mode and the tests run the real agents and checks with a scripted model, without a key and without cost.
+
+### Docker: the same app on every computer
+
+**How we use it.** The `Dockerfile` describes one container with Python, the packages, the pages, the artwork and the collected data. `compose.yaml` starts it on your computer with one command. On GitHub, each change is built into the container and all the tests run inside it.
+
+**Why we chose it.**
+
+- **No differences between computers.** What passed the tests is what runs on yours, with the same interface.
+- **Nothing to set up by hand.** You do not install Python or any package yourself.
+- **Free choice of host.** Any service that runs containers can run TECHLE. The live demo does not need it: it runs straight from this repository on free hosting, so it costs nothing.
+- **The key stays outside.** It is given to the container when it starts and is never stored in it.
+
 ## Questions to try
 
 | Question | What you get |
@@ -91,7 +134,7 @@ The buttons at the top search everything, show what is new since your last visit
 
 **Other sources:** [Rates By Exchange Rate API](https://www.exchangerate-api.com) for the dollar rate, [Tom's Hardware](https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html) and [Blender Open Data](https://opendata.blender.org/) for graphics card performance.
 
-The news is collected every six hours and the prices once a day. The collector follows each site's `robots.txt` and pauses between pages.
+The news is collected every three hours and the prices once a day. The collector follows each site's `robots.txt` and pauses between pages.
 
 </details>
 
@@ -134,8 +177,7 @@ To collect fresh data, run `python -m scraper.news`, `python -m scraper.rates` o
 ├── data/              # what was collected
 ├── tests/
 ├── Dockerfile         # the app as a container
-├── compose.yaml       # runs the container on your computer
-└── render.yaml        # runs the container online
+└── compose.yaml       # runs the container on your computer
 ```
 
 </details>
