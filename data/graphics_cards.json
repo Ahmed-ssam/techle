@@ -1,0 +1,204 @@
+{
+  "performance_source": {
+    "title": "Tom's Hardware GPU hierarchy (raster, ultra settings, RTX 5090 = 100)",
+    "url": "https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html",
+    "as_of": "2026-11-18"
+  },
+  "cards": [
+    {
+      "id": "rtx-5090",
+      "name": "GeForce RTX 5090",
+      "brand": "NVIDIA",
+      "vram_gb": 32,
+      "power_w": 575,
+      "msrp_usd": 1999,
+      "spec_url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5090/",
+      "gaming": {
+        "1080p": 100,
+        "1440p": 100,
+        "4k": 100
+      },
+      "blender": 14966
+    },
+    {
+      "id": "rtx-5080",
+      "name": "GeForce RTX 5080",
+      "brand": "NVIDIA",
+      "vram_gb": 16,
+      "power_w": 360,
+      "msrp_usd": 999,
+      "spec_url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5080/",
+      "gaming": {
+        "1080p": 82,
+        "1440p": 77,
+        "4k": 70
+      },
+      "blender": 9140
+    },
+    {
+      "id": "rtx-5070-ti",
+      "name": "GeForce RTX 5070 Ti",
+      "brand": "NVIDIA",
+      "vram_gb": 16,
+      "power_w": 300,
+      "msrp_usd": 749,
+      "spec_url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/",
+      "gaming": {
+        "1080p": 76,
+        "1440p": 70,
+        "4k": 62
+      },
+      "blender": 7589
+    },
+    {
+      "id": "rtx-5070",
+      "name": "GeForce RTX 5070",
+      "brand": "NVIDIA",
+      "vram_gb": 12,
+      "power_w": 250,
+      "msrp_usd": 549,
+      "spec_url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5070-family/",
+      "gaming": {
+        "1080p": 65,
+        "1440p": 58,
+        "4k": 49
+      },
+      "blender": 6174
+    },
+    {
+      "id": "rtx-5060-ti-16gb",
+      "name": "GeForce RTX 5060 Ti 16GB",
+      "brand": "NVIDIA",
+      "vram_gb": 16,
+      "power_w": 180,
+      "msrp_usd": 429,
+      "spec_url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/",
+      "gaming": {
+        "1080p": 52,
+        "1440p": 44,
+        "4k": 36
+      },
+      "blender": 4309
+    },
+    {
+      "id": "rtx-5060-ti-8gb",
+      "name": "GeForce RTX 5060 Ti 8GB",
+      "brand": "NVIDIA",
+      "vram_gb": 8,
+      "power_w": 180,
+      "msrp_usd": 379,
+      "spec_url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/",
+      "gaming": {
+        "1080p": 49,
+        "1440p": 41,
+        "4k": 25
+      },
+      "blender": 4309
+    },
+    {
+      "id": "rtx-5060",
+      "name": "GeForce RTX 5060",
+      "brand": "NVIDIA",
+      "vram_gb": 8,
+      "power_w": 145,
+      "msrp_usd": 299,
+      "spec_url": "https://www.nvidia.com/en-us/geforce/graphics-cards/50-series/rtx-5060-family/",
+      "gaming": {
+        "1080p": 43,
+        "1440p": 36,
+        "4k": 20
+      },
+      "blender": 3680
+    },
+    {
+      "id": "rx-9070-xt",
+      "name": "Radeon RX 9070 XT",
+      "brand": "AMD",
+      "vram_gb": 16,
+      "power_w": 304,
+      "msrp_usd": 599,
+      "spec_url": "https://www.tomshardware.com/pc-components/gpus/amd-rdna4-rx-9000-series-gpus-specifications-pricing-release-date",
+      "gaming": {
+        "1080p": 77,
+        "1440p": 70,
+        "4k": 59
+      },
+      "blender": 3279
+    },
+    {
+      "id": "rx-9070",
+      "name": "Radeon RX 9070",
+      "brand": "AMD",
+      "vram_gb": 16,
+      "power_w": 220,
+      "msrp_usd": 549,
+      "spec_url": "https://www.tomshardware.com/pc-components/gpus/amd-rdna4-rx-9000-series-gpus-specifications-pricing-release-date",
+      "gaming": {
+        "1080p": 69,
+        "1440p": 62,
+        "4k": 52
+      },
+      "blender": 2840
+    },
+    {
+      "id": "rx-9060-xt-16gb",
+      "name": "Radeon RX 9060 XT 16GB",
+      "brand": "AMD",
+      "vram_gb": 16,
+      "power_w": 160,
+      "msrp_usd": 349,
+      "spec_url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9060-xt-16gb-review",
+      "gaming": {
+        "1080p": 48,
+        "1440p": 40,
+        "4k": 32
+      },
+      "blender": 1615
+    },
+    {
+      "id": "rx-9060-xt-8gb",
+      "name": "Radeon RX 9060 XT 8GB",
+      "brand": "AMD",
+      "vram_gb": 8,
+      "power_w": 150,
+      "msrp_usd": 299,
+      "spec_url": "https://www.tomshardware.com/pc-components/gpus/amd-radeon-rx-9060-xt-16gb-review",
+      "gaming": {
+        "1080p": 46,
+        "1440p": 37,
+        "4k": 27
+      },
+      "blender": 1615
+    },
+    {
+      "id": "arc-b580",
+      "name": "Intel Arc B580",
+      "brand": "Intel",
+      "vram_gb": 12,
+      "power_w": 190,
+      "msrp_usd": 249,
+      "spec_url": "https://www.intel.com/content/www/us/en/products/sku/241598/intel-arc-b580-graphics/specifications.html",
+      "gaming": {
+        "1080p": 35,
+        "1440p": 30,
+        "4k": 25
+      },
+      "blender": 2373
+    },
+    {
+      "id": "arc-b570",
+      "name": "Intel Arc B570",
+      "brand": "Intel",
+      "vram_gb": 10,
+      "power_w": 150,
+      "msrp_usd": 219,
+      "spec_url": "https://www.intel.com/content/www/us/en/products/sku/241676/intel-arc-b570-graphics/specifications.html",
+      "gaming": {
+        "1080p": 31,
+        "1440p": 26,
+        "4k": 18
+      },
+      "blender": 1853
+    }
+  ]
+}

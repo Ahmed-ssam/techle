@@ -1,0 +1,19 @@
+[theme]
+base = "light"
+primaryColor = "#5B16CF"
+backgroundColor = "#FDFCFF"
+secondaryBackgroundColor = "#F5F1FE"
+textColor = "#050B20"
+linkColor = "#4A0FC4"
+borderColor = "#E4DEF6"
+baseRadius = "large"
+font = "Figtree:https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..900;1,700..900&display=swap"
+
+[server]
+enableStaticServing = true
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false

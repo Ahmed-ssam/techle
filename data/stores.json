@@ -1,0 +1,145 @@
+[
+  {
+    "store": "2B",
+    "reader": "magento",
+    "pages": {
+      "phone": [
+        "https://2b.com.eg/en/mobile-and-tablet/mobiles.html"
+      ],
+      "laptop": [
+        "https://2b.com.eg/en/computers/laptops.html"
+      ],
+      "printer": [
+        "https://2b.com.eg/en/computers/printers/ink-tank.html",
+        "https://2b.com.eg/en/computers/printers/inkjet.html",
+        "https://2b.com.eg/en/computers/printers/laser-jet.html"
+      ],
+      "headphone": [
+        "https://2b.com.eg/en/audio/headphones/headphones.html",
+        "https://2b.com.eg/en/gaming/gaming-acc/gaming-headphones.html"
+      ],
+      "earbuds": [
+        "https://2b.com.eg/en/audio/headphones/true-wireless-headphones.html",
+        "https://2b.com.eg/en/audio/headphones/in-ear-headphone.html"
+      ],
+      "speaker": [
+        "https://2b.com.eg/en/audio/portable-speakers.html",
+        "https://2b.com.eg/en/audio/speakers.html"
+      ],
+      "keyboard": [
+        "https://2b.com.eg/en/computers/computer-accessories/keyboards-mouse.html",
+        "https://2b.com.eg/en/gaming/gaming-acc/gaming-mouse-keyboard.html"
+      ],
+      "": [
+        "https://2b.com.eg/en/computers/component.html"
+      ],
+      "desktop": [
+        "https://2b.com.eg/en/computers/desktops-all-in-ones.html"
+      ]
+    }
+  },
+  {
+    "store": "UpToDate",
+    "reader": "woo_api",
+    "root": "https://uptodate.store"
+  },
+  {
+    "store": "Solid Hardware",
+    "reader": "woo_api",
+    "root": "https://solidhardware.store"
+  },
+  {
+    "store": "Baraka Computer",
+    "reader": "woo_html",
+    "pages": {
+      "keyboard": [
+        "https://barakacomputer.net/product-category/gaming-gear/gaming-keyboard/"
+      ],
+      "mouse": [
+        "https://barakacomputer.net/product-category/gaming-gear/gaming-mouse/"
+      ],
+      "graphics card": [
+        "https://barakacomputer.net/product-category/graphic-card/"
+      ],
+      "processor": [
+        "https://barakacomputer.net/product-category/cpu/"
+      ],
+      "motherboard": [
+        "https://barakacomputer.net/product-category/amd-motherboard/",
+        "https://barakacomputer.net/product-category/intel-motherboard/"
+      ],
+      "memory": [
+        "https://barakacomputer.net/product-category/ram/"
+      ],
+      "ssd": [
+        "https://barakacomputer.net/product-category/storage/"
+      ],
+      "power supply": [
+        "https://barakacomputer.net/product-category/power-supplies/"
+      ],
+      "case": [
+        "https://barakacomputer.net/product-category/computer-cases/"
+      ],
+      "cpu cooler": [
+        "https://barakacomputer.net/product-category/cooler-fans/air-cooler/",
+        "https://barakacomputer.net/product-category/cooler-fans/liquid-cooler/"
+      ],
+      "pc builds": [
+        "https://barakacomputer.net/product-category/the-best-gaming-pc-and-builds/"
+      ]
+    }
+  },
+  {
+    "store": "El Nour Tech",
+    "reader": "elnour",
+    "pages": {
+      "laptop": [
+        "https://elnour-tech.com/en/product-category/laptops/"
+      ],
+      "printer": [
+        "https://elnour-tech.com/en/product-category/printers/"
+      ],
+      "keyboard": [
+        "https://elnour-tech.com/en/product-category/keyboards/"
+      ],
+      "mouse": [
+        "https://elnour-tech.com/en/product-category/accessories/mouse/"
+      ],
+      "headphones": [
+        "https://elnour-tech.com/en/product-category/accessories/headsets/"
+      ],
+      "graphics card": [
+        "https://elnour-tech.com/en/product-category/pc-parts/graphics-cards/"
+      ],
+      "processor": [
+        "https://elnour-tech.com/en/product-category/pc-parts/processors/"
+      ],
+      "motherboard": [
+        "https://elnour-tech.com/en/product-category/pc-parts/motherboards/"
+      ],
+      "memory": [
+        "https://elnour-tech.com/en/product-category/pc-parts/ram/"
+      ],
+      "ssd": [
+        "https://elnour-tech.com/en/product-category/pc-parts/hdd/"
+      ],
+      "power supply": [
+        "https://elnour-tech.com/en/product-category/pc-parts/power-supply/"
+      ],
+      "case": [
+        "https://elnour-tech.com/en/product-category/pc-parts/pc-cases/"
+      ],
+      "cooler": [
+        "https://elnour-tech.com/en/product-category/pc-parts/cooling/"
+      ],
+      "pc bundles": [
+        "https://elnour-tech.com/en/product-category/pc-bundles/"
+      ]
+    }
+  },
+  {
+    "store": "Sigma Computer",
+    "reader": "sigma",
+    "sitemap": "https://sigma-computer.com/sitemap.xml"
+  }
+]
